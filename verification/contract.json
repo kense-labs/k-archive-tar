@@ -1,0 +1,8 @@
+{
+  "scope": "USTAR 普通文件，校验头部、路径、预算和 512 字节填充。未支持前缀扩展和链接。",
+  "domain": "Python 标准库生成的固定归档样本，0 至 23 字节预算和末字节截断。未验证写出。",
+  "mutant": [
+    "    let size = octal(h[124..136]); if size < 0 || size > budget { return false; }",
+    "    let size = octal(h[124..136]); if size < 0 || size >= budget { return false; }"
+  ]
+}
