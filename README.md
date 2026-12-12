@@ -1,20 +1,22 @@
 # k-archive-tar
 
-K 语言的磁带归档库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0281 · 磁带归档 · **实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-USTAR 普通文件，校验头部、路径、预算和 512 字节填充。未支持前缀扩展和链接。
+USTAR 目录索引、前缀和普通文件，校验头、预算、重复路径、对齐与结束块。拒绝链接。
 
-## 使用
+## 使用与验证
 
-```k
-import archive_tar from "kense-labs/k-archive-tar@main";
-```
+在消费项目运行 `k add kense-labs/k-archive-tar` 和 `k lock`，然后在源码中使用 `import archive_tar;`。
 
-[实际接口](archive_tar.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+[实现](archive_tar.k) · [端到端示例](tests/e2e.k) · [验证记录与反例](verification/README.md)
 
-```sh
-k run tests/e2e.k
-k run verification/model.k
-```
+~~~sh
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+~~~
 
-验证域为Python 标准库生成的固定归档样本，0 至 23 字节预算和末字节截断。未验证写出。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
+Python 标准库生成的固定归档样本，0 至 23 字节预算和末字节截断。未验证写出。 增加 72 项目录检查，边界 119、120。
+
+[设计](DESIGN.md)、[接口草案](API.md)和[验收规划](ACCEPTANCE.md)保留立项时的约定。已验证边界以当前证据为准。
