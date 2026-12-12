@@ -1,8 +1,8 @@
 {
-  "scope": "USTAR 普通文件，校验头部、路径、预算和 512 字节填充。未支持前缀扩展和链接。",
-  "domain": "Python 标准库生成的固定归档样本，0 至 23 字节预算和末字节截断。未验证写出。",
+  "scope": "USTAR 目录索引、前缀和普通文件，校验头、预算、重复路径、对齐与结束块。拒绝链接。",
+  "domain": "Python 标准库生成的固定归档样本，0 至 23 字节预算和末字节截断。未验证写出。 增加 72 项目录检查，边界 119、120。",
   "mutant": [
-    "    let size = octal(h[124..136]); if size < 0 || size > budget { return false; }",
-    "    let size = octal(h[124..136]); if size < 0 || size >= budget { return false; }"
+    "i > 0 && next[i].name[..] == next[i - 1].name[..]",
+    "i > 1 && next[i].name[..] == next[i - 1].name[..]"
   ]
 }

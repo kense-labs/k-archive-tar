@@ -87,4 +87,21 @@ fn main() {
     for i in 48 { var entry = archive_tar::Entry { .. }; let n = if i < 24 { 1024 } else { 1023 };
         let ok = archive_tar::read_entry(data[..n], 0, i % 24, entry);
         law(i, i >= 11 && i < 24, ok, if ok { entry.size == 11 && entry.start == 512 && entry.next == 1024 } else { entry.next == 0 }); }
+    var index = 48;
+    var zeros: u8[1024] = [0; 1024];
+    for mode in 6 { for budget in [10, 11, 21, 22] { for count in 3 {
+        var bytes = str(""); bytes.append(data);
+        if mode == 1 { bytes.append(data); }
+        if mode == 2 { bytes[0] ^= 1; }
+        bytes.append(zeros);
+        if mode == 3 { bytes.pop(); }
+        if mode == 4 { bytes[bytes.len - 1] = 1; }
+        if mode == 5 { for i in 512 { bytes.pop(); } }
+        var members: archive_tar::Member[>..] = [];
+        members.push(archive_tar::Member { name: "keep", .. });
+        let rc = archive_tar::catalog(bytes, budget, count, members);
+        let want = mode == 0 && budget >= 11 && count >= 1;
+        let post = if want { members.len == 1 && archive_tar::lookup(members, "dir/data") == 0 && members[0].size == 11 && members[0].start == 512 } else { members.len == 1 && members[0].name[..] == "keep" };
+        law(index, want, rc, post); index += 1;
+    } } }
 }
